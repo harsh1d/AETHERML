@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AetherML Suite - Predictive Analytics Dashboard</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS link -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-stars"></div>
+    <div class="background-glow bg-glow-purple"></div>
+    <div class="background-glow bg-glow-blue"></div>
+
+    <!-- FUTURISTIC SPLASH SCREEN -->
+    <div id="splash-screen" class="splash-screen">
+        <div class="splash-content">
+            <div class="splash-logo-container">
+                <div class="orbit-ring"></div>
+                <div class="orbit-ring-inner"></div>
+                <div class="core-logo">
+                    <i class="fa-solid fa-microchip-ai splash-logo-icon"></i>
+                </div>
+            </div>
+            <h1 class="splash-title">AETHER<span class="splash-title-accent">ML</span></h1>
+            <p class="splash-subtitle">PREDICTIVE DATA SUITE</p>
+            <div class="splash-loader-bar">
+                <div class="splash-loader-progress"></div>
+            </div>
+            <div class="splash-status-text">CONNECTING ORBITAL TELEMETRY...</div>
+        </div>
+    </div>
+
+    <!-- MAIN APP CONTAINER -->
+    <div class="app-container">
+        
+        <!-- HEADER / NAVIGATION -->
+        <header class="main-header">
+            <div class="logo">
+                <i class="fa-solid fa-microchip-ai logo-icon"></i>
+                <span class="logo-text">AETHER<span class="logo-accent">ML</span></span>
+            </div>
+            
+            <nav class="nav-tabs">
+                <button class="nav-tab active" data-tab="neo-tab">
+                    <i class="fa-solid fa-meteor"></i> NEO Shield
+                </button>
+                <button class="nav-tab" data-tab="rent-tab">
+                    <i class="fa-solid fa-house-chimney"></i> MetroValuer
+                </button>
+                <button class="nav-tab" data-tab="analytics-tab">
+                    <i class="fa-solid fa-chart-line"></i> Analytics Hub
+                </button>
+            </nav>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                <span class="status-text">Models: Active</span>
+            </div>
+        </header>
+
+        <!-- MAIN BODY CONTENT -->
+        <main class="main-content">
+            
+            <!-- ==================== TAB 1: NEO SHIELD ==================== -->
+            <section id="neo-tab" class="tab-panel active">
+                <div class="tab-header">
+                    <h2><i class="fa-solid fa-circle-radiation text-danger"></i> Near-Earth Object Classification</h2>
+                    <p>Predict if a celestial body constitutes a potential impact threat based on NASA physical parameters.</p>
+                </div>
+                
+                <div class="grid-container">
+                    <!-- Left: Inputs Form -->
+                    <div class="card card-input glassmorphic">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-sliders"></i> Orbital Parameters</h3>
+                            <button type="button" class="btn-reset" id="btn-reset-neo" title="Reset fields"><i class="fa-solid fa-rotate-left"></i></button>
+                        </div>
+                        <form id="form-neo" class="prediction-form">
+                            <!-- Slider 1: Absolute Magnitude -->
+                            <div class="input-group">
+                                <label for="neo-magnitude">
+                                    <span>Absolute Magnitude (H)</span>
+                                    <span class="info-tooltip" title="Intrinsic brightness of the object. Lower means larger size. Valid range: 12.0 (bright/large) to 28.0 (faint/small)."><i class="fa-solid fa-circle-info"></i></span>
+                                </label>
+                                <div class="slider-wrapper">
+                                    <input type="range" id="neo-magnitude" min="12.0" max="28.0" step="0.1" value="20.0" class="input-slider">
+                                    <input type="number" id="neo-magnitude-num" min="12.0" max="28.0" step="0.1" value="20.0" class="input-numeric">
+                                    <span class="unit-label">mag</span>
+                                </div>
+                            </div>
+
+                            <!-- Slider 2: Estimated Diameter Min -->
+                            <div class="input-group">
+                                <label for="neo-diameter-min">
+                                    <span>Estimated Min Diameter</span>
+                                    <span class="info-tooltip" title="Estimated minimum physical size in kilometers."><i class="fa-solid fa-circle-info"></i></span>
+                                </label>
+                                <div class="slider-wrapper">
+                                    <input type="range" id="neo-diameter-min" min="0.01" max="3.0" step="0.01" value="0.25" class="input-slider">
+                                    <input type="number" id="neo-diameter-min-num" min="0.01" max="3.0" step="0.01" value="0.25" class="input-numeric">
+                                    <span class="unit-label">km</span>
+                                </div>
+                            </div>
+
+                            <!-- Slider 3: Estimated Diameter Max -->
+                            <div class="input-group">
+                                <label for="neo-diameter-max">
+                                    <span>Estimated Max Diameter</span>
+                                    <span class="info-tooltip" title="Estimated maximum physical size in kilometers. Typically derived from albedo projections."><i class="fa-solid fa-circle-info"></i></span>
+                                </label>
+                                <div class="slider-wrapper">
+                                    <input type="range" id="neo-diameter-max" min="0.02" max="6.0" step="0.01" value="0.55" class="input-slider">
+                                    <input type="number" id="neo-diameter-max-num" min="0.02" max="6.0" step="0.01" value="0.55" class="input-numeric">
+                                    <span class="unit-label">km</span>
+                                </div>
+                            </div>
+
+                            <!-- Slider 4: Relative Velocity -->
+                            <div class="input-group">
+                                <label for="neo-velocity">
+                                    <span>Relative Velocity</span>
+                                    <span class="info-tooltip" title="Speed of the asteroid relative to Earth during approach."><i class="fa-solid fa-circle-info"></i></span>
+                                </label>
+                                <div class="slider-wrapper">
+                                    <input type="range" id="neo-velocity" min="5000" max="150000" step="100" value="55000" class="input-slider">
+                                    <input type="number" id="neo-velocity-num" min="5000" max="150000" step="100" value="55000" class="input-numeric">
+                                    <span class="unit-label">km/h</span>
+                                </div>
+                            </div>
+
+                            <!-- Slider 5: Miss Distance -->
+                            <div class="input-group">
+                                <label for="neo-miss">
+                                    <span>Miss Distance (MOID)</span>
+                                    <span class="info-tooltip" title="Minimum Orbit Intersection Distance in Astronomical Units (AU). 1 AU is ~150M km. Threat threshold is < 0.05 AU."><i class="fa-solid fa-circle-info"></i></span>
+                                </label>
+                                <div class="slider-wrapper">
+                                    <input type="range" id="neo-miss" min="0.001" max="0.5" step="0.001" value="0.035" class="input-slider">
+                                    <input type="number" id="neo-miss-num" min="0.001" max="0.5" step="0.001" value="0.035" class="input-numeric">
+                                    <span class="unit-label">AU</span>
+                                </div>
+                            </div>
+
+                            <!-- Dropdown: Select Classifier -->
+                            <div class="input-group">
+                                <label for="neo-model">Model Algorithm</label>
+                                <div class="select-wrapper">
+                                    <select id="neo-model" class="input-select">
+                                        <option value="random_forest" selected>Random Forest Classifier (Ensemble)</option>
+                                        <option value="neural_network">Multilayer Perceptron (Neural Net)</option>
+                                        <option value="svc">Support Vector Classification (RBF Kernel)</option>
+                                        <option value="logistic_regression">Logistic Regression (Balanced Weights)</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down select-arrow"></i>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-submit btn-neo-submit">
+                                <span>Assess Hazard Threat</span>
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right: Results Dashboard -->
+                    <div class="card card-result glassmorphic">
+                        <div class="model-morph-loader" id="model-morph-loader">
+                            <div class="morph-inner">
+                                <div class="morph-nodes">
+                                    <span class="node active"></span>
+                                    <span class="node"></span>
+                                    <span class="node"></span>
+                                </div>
+                                <span class="morph-label">Morphing Neural Topologies...</span>
+                            </div>
+                        </div>
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-display"></i> Shield Analysis Status</h3>
+                        </div>
+                        
+                        <div class="result-placeholder" id="neo-placeholder">
+                            <i class="fa-solid fa-satellite-dish placeholder-icon pulse-animation"></i>
+                            <p>Adjust variables and trigger the assessment pipeline.</p>
+                        </div>
+
+                        <div class="result-display hide" id="neo-result">
+                            <div class="status-alert" id="neo-status-card">
+                                <div class="status-badge" id="neo-status-badge">
+                                    <i class="fa-solid" id="neo-status-icon"></i>
+                                    <span id="neo-status-text">CLEAR</span>
+                                </div>
+                                <p id="neo-status-desc">Object is clear of major hazardous parameters.</p>
+                            </div>
+
+                            <div class="meters-row">
+                                <div class="gauge-section">
+                                    <div class="gauge-container">
+                                        <svg class="gauge" viewBox="0 0 100 50">
+                                            <path class="gauge-bg" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke-width="8"></path>
+                                            <path class="gauge-fill" id="neo-gauge-fill" d="M 10 50 A 40 40 0 0 1 90 50" fill="none" stroke-width="8" stroke-dasharray="125.6" stroke-dashoffset="125.6"></path>
+                                        </svg>
+                                        <div class="gauge-value" id="neo-probability-val">0.0%</div>
+                                    </div>
+                                    <span class="gauge-label">Threat Probability Estimate</span>
+                                </div>
+
+                                <div class="globe-section">
+                                    <div class="globe-wrapper" id="globe-3d-trigger" title="Click to launch interactive telemetry console" style="cursor: pointer;">
+                                        <!-- WebGL 3D Globe Canvas -->
+                                        <div id="globe-3d-canvas-container" class="globe-3d-canvas"></div>
+                                        <div class="globe-scanner"></div>
+                                        <div class="globe-target" id="globe-threat-target">
+                                            <div class="target-ring"></div>
+                                            <div class="target-cross"></div>
+                                            <div class="target-dot"></div>
+                                        </div>
+                                    </div>
+                                    <span class="globe-label">Holographic 3D Globe</span>
+                                </div>
+                            </div>
+
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <span class="m-label">Selected Model</span>
+                                    <span class="m-value" id="neo-res-model">Random Forest</span>
+                                </div>
+                                <div class="metric-card">
+                                    <span class="m-label">NASA PHA Bounds</span>
+                                    <span class="m-value text-accent" id="neo-res-bounds">MOID < 0.05 AU</span>
+                                </div>
+                            </div>
+
+                            <div class="assistant-narrative-card card glassmorphic">
+                                <div class="narrative-header">
+                                    <h4><i class="fa-solid fa-brain text-accent"></i> AI Threat Assessment Narrative</h4>
+                                </div>
+                                <p class="narrative-text" id="neo-narrative-text">Initializing target parameters...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 2: HOUSE RENT ==================== -->
+            <section id="rent-tab" class="tab-panel">
+                <div class="tab-header">
+                    <h2><i class="fa-solid fa-house-circle-check text-success"></i> House Rent Prediction System</h2>
+                    <p>Estimate local market monthly rental prices based on urban features and property specs.</p>
+                </div>
+
+                <div class="grid-container">
+                    <!-- Left: Form Inputs -->
+                    <div class="card card-input glassmorphic">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-sliders"></i> Property Details</h3>
+                            <button type="button" class="btn-reset" id="btn-reset-rent" title="Reset fields"><i class="fa-solid fa-rotate-left"></i></button>
+                        </div>
+                        <form id="form-rent" class="prediction-form">
+                            <!-- Dropdown: Location -->
+                            <div class="input-group">
+                                <label for="rent-location">Urban Zone Location</label>
+                                <div class="select-wrapper">
+                                    <select id="rent-location" class="input-select">
+                                        <option value="Downtown">Downtown (Premium Hub)</option>
+                                        <option value="Midtown" selected>Midtown (Central Residential)</option>
+                                        <option value="Uptown">Uptown (Sub-Urban Corridor)</option>
+                                        <option value="Suburbs">Suburbs (Outskirts Residential)</option>
+                                        <option value="Rural">Rural (Low-density Countryside)</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down select-arrow"></i>
+                                </div>
+                            </div>
+
+                            <!-- Slider: Size SQFT -->
+                            <div class="input-group">
+                                <label for="rent-size">
+                                    <span>Property Size</span>
+                                    <span class="info-tooltip" title="Total area of the house in square feet. Ranges from 400 to 3,200 sqft."><i class="fa-solid fa-circle-info"></i></span>
+                                </label>
+                                <div class="slider-wrapper">
+                                    <input type="range" id="rent-size" min="400" max="3200" step="10" value="1200" class="input-slider">
+                                    <input type="number" id="rent-size-num" min="400" max="3200" step="10" value="1200" class="input-numeric">
+                                    <span class="unit-label">sqft</span>
+                                </div>
+                            </div>
+
+                            <!-- Counter Controls: Bed & Bath in parallel -->
+                            <div class="form-row">
+                                <div class="input-group half">
+                                    <label>Bedrooms</label>
+                                    <div class="counter-control">
+                                        <button type="button" class="btn-counter btn-dec" data-target="rent-bedrooms"><i class="fa-solid fa-minus"></i></button>
+                                        <input type="number" id="rent-bedrooms" value="2" min="1" max="6" readonly class="input-counter">
+                                        <button type="button" class="btn-counter btn-inc" data-target="rent-bedrooms"><i class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                </div>
+                                <div class="input-group half">
+                                    <label>Bathrooms</label>
+                                    <div class="counter-control">
+                                        <button type="button" class="btn-counter btn-dec" data-target="rent-bathrooms" data-step="0.5"><i class="fa-solid fa-minus"></i></button>
+                                        <input type="number" id="rent-bathrooms" value="1.5" min="1" max="4" step="0.5" readonly class="input-counter">
+                                        <button type="button" class="btn-counter btn-inc" data-target="rent-bathrooms" data-step="0.5"><i class="fa-solid fa-plus"></i></button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slider: Amenities -->
+                            <div class="input-group">
+                                <label for="rent-amenities">
+                                    <span>Amenities Available</span>
+                                    <span class="info-tooltip" title="Total count of available amenities (eg: pool, gym, laundry, parking, security). Scale 0 to 10."><i class="fa-solid fa-circle-info"></i></span>
+                                </label>
+                                <div class="slider-wrapper">
+                                    <input type="range" id="rent-amenities" min="0" max="10" step="1" value="4" class="input-slider">
+                                    <input type="number" id="rent-amenities-num" min="0" max="10" step="1" value="4" class="input-numeric">
+                                    <span class="unit-label">items</span>
+                                </div>
+                            </div>
+
+                            <!-- Slider: Distance to City Center -->
+                            <div class="input-group">
+                                <label for="rent-distance">
+                                    <span>Distance to City Center</span>
+                                    <span class="info-tooltip" title="Distance in miles to Downtown. Typically reduces rental cost."><i class="fa-solid fa-circle-info"></i></span>
+                                </label>
+                                <div class="slider-wrapper">
+                                    <input type="range" id="rent-distance" min="0.1" max="40.0" step="0.1" value="4.5" class="input-slider">
+                                    <input type="number" id="rent-distance-num" min="0.1" max="40.0" step="0.1" value="4.5" class="input-numeric">
+                                    <span class="unit-label">miles</span>
+                                </div>
+                            </div>
+
+                            <!-- Slider: Property Age -->
+                            <div class="input-group">
+                                <label for="rent-age">
+                                    <span>Property Age</span>
+                                    <span class="info-tooltip" title="Age since construction. Newer properties command higher rents."><i class="fa-solid fa-circle-info"></i></span>
+                                </label>
+                                <div class="slider-wrapper">
+                                    <input type="range" id="rent-age" min="0" max="70" step="1" value="12" class="input-slider">
+                                    <input type="number" id="rent-age-num" min="0" max="70" step="1" value="12" class="input-numeric">
+                                    <span class="unit-label">years</span>
+                                </div>
+                            </div>
+
+                            <!-- Dropdown: Select Regressor -->
+                            <div class="input-group">
+                                <label for="rent-model">Estimator Algorithm</label>
+                                <div class="select-wrapper">
+                                    <select id="rent-model" class="input-select">
+                                        <option value="linear_regression" selected>Linear Regression (OLS Baseline)</option>
+                                        <option value="ridge_regression">Ridge Regression (L2 Regularized)</option>
+                                        <option value="random_forest_regressor">Random Forest Regressor (Decision Trees)</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down select-arrow"></i>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn-submit btn-rent-submit">
+                                <span>Calculate Rent Price</span>
+                                <i class="fa-solid fa-hand-holding-dollar"></i>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Right: Results Card -->
+                    <div class="card card-result glassmorphic">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-chart-pie"></i> Valuation Summary</h3>
+                        </div>
+
+                        <div class="result-placeholder" id="rent-placeholder">
+                            <i class="fa-solid fa-calculator placeholder-icon pulse-animation"></i>
+                            <p>Enter property specifications to estimate rental valuation.</p>
+                        </div>
+
+                        <div class="result-display hide" id="rent-result">
+                            <div class="valuation-pricing">
+                                <span class="val-label">ESTIMATED MONTHLY RENT</span>
+                                <div class="val-price" id="rent-price-val">$0.00</div>
+                                <span class="val-model-used" id="rent-res-model">OLS Regression model</span>
+                            </div>
+
+                            <div class="price-breakdown">
+                                <h4>Primary Valuation Factors</h4>
+                                <div class="factor-list">
+                                    <div class="factor-item">
+                                        <span class="f-name"><i class="fa-solid fa-location-dot"></i> Location Zone</span>
+                                        <span class="f-value text-accent" id="rent-breakdown-loc">Midtown</span>
+                                    </div>
+                                    <div class="factor-item">
+                                        <span class="f-name"><i class="fa-solid fa-ruler-combined"></i> Unit Area</span>
+                                        <span class="f-value" id="rent-breakdown-size">1200 sqft</span>
+                                    </div>
+                                    <div class="factor-item">
+                                        <span class="f-name"><i class="fa-solid fa-bed"></i> Bed/Bath Ratio</span>
+                                        <span class="f-value" id="rent-breakdown-bedbath">2 / 1.5</span>
+                                    </div>
+                                    <div class="factor-item">
+                                        <span class="f-name"><i class="fa-solid fa-city"></i> City Core Proximity</span>
+                                        <span class="f-value" id="rent-breakdown-dist">4.5 miles</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 3: ANALYTICS HUB ==================== -->
+            <section id="analytics-tab" class="tab-panel">
+                <div class="tab-header">
+                    <h2><i class="fa-solid fa-chart-simple text-info"></i> Model Performance & Diagnostics</h2>
+                    <p>Review the cross-validation and comparative analysis reports generated by our Python pipelines.</p>
+                </div>
+
+                <div class="analytics-subtabs">
+                    <button class="subtab-btn active" data-subtab="neo-charts">NEO Diagnostics</button>
+                    <button class="subtab-btn" data-subtab="rent-charts">Rent Diagnostics</button>
+                </div>
+
+                <!-- Sub-tab 1: NEO Charts -->
+                <div id="neo-charts" class="subtab-panel active">
+                    <div class="metrics-table-wrapper card glassmorphic">
+                        <h3>NEO Classifier Model Metric Matrix</h3>
+                        <table class="metrics-table" id="neo-metrics-table">
+                            <thead>
+                                <tr>
+                                    <th>Model Algorithm</th>
+                                    <th>Accuracy</th>
+                                    <th>Precision</th>
+                                    <th>Recall (Critical)</th>
+                                    <th>F1-Score</th>
+                                    <th>ROC AUC</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td colspan="6" class="text-center">Loading evaluation metrics...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card card glassmorphic" onclick="openLightbox('/figures/neo_model_comparison.png')">
+                            <h4>Accuracy vs. Recall Comparison</h4>
+                            <div class="img-wrapper">
+                                <img src="/figures/neo_model_comparison.png" alt="NEO Model Comparison" onerror="this.src='/static/placeholder_plot.png'">
+                            </div>
+                            <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to enlarge</span>
+                        </div>
+                        <div class="chart-card card glassmorphic" onclick="openLightbox('/figures/neo_roc_curves.png')">
+                            <h4>Receiver Operating Characteristic (ROC) Curves</h4>
+                            <div class="img-wrapper">
+                                <img src="/figures/neo_roc_curves.png" alt="NEO ROC Curves" onerror="this.src='/static/placeholder_plot.png'">
+                            </div>
+                            <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to enlarge</span>
+                        </div>
+                        <div class="chart-card card glassmorphic" onclick="openLightbox('/figures/neo_confusion_matrices.png')">
+                            <h4>Confusion Matrices (Classification Quality)</h4>
+                            <div class="img-wrapper">
+                                <img src="/figures/neo_confusion_matrices.png" alt="NEO Confusion Matrices" onerror="this.src='/static/placeholder_plot.png'">
+                            </div>
+                            <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to enlarge</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sub-tab 2: Rent Charts -->
+                <div id="rent-charts" class="subtab-panel">
+                    <div class="metrics-table-wrapper card glassmorphic">
+                        <h3>Rent Regression Model Performance Matrix</h3>
+                        <table class="metrics-table" id="rent-metrics-table">
+                            <thead>
+                                <tr>
+                                    <th>Regressor Model</th>
+                                    <th>MAE ($)</th>
+                                    <th>MSE</th>
+                                    <th>RMSE ($)</th>
+                                    <th>R² Score</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td colspan="5" class="text-center">Loading evaluation metrics...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="charts-grid">
+                        <div class="chart-card card glassmorphic" onclick="openLightbox('/figures/rent_model_comparison.png')">
+                            <h4>R² & RMSE Score Comparison</h4>
+                            <div class="img-wrapper">
+                                <img src="/figures/rent_model_comparison.png" alt="Rent Model Comparison" onerror="this.src='/static/placeholder_plot.png'">
+                            </div>
+                            <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to enlarge</span>
+                        </div>
+                        <div class="chart-card card glassmorphic" onclick="openLightbox('/figures/rent_pred_vs_actual.png')">
+                            <h4>Actual vs. Predicted Rent prices</h4>
+                            <div class="img-wrapper">
+                                <img src="/figures/rent_pred_vs_actual.png" alt="Rent Predictions Fit" onerror="this.src='/static/placeholder_plot.png'">
+                            </div>
+                            <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to enlarge</span>
+                        </div>
+                        <div class="chart-card card glassmorphic" onclick="openLightbox('/figures/rent_residuals.png')">
+                            <h4>Residuals Diagnostic (Prediction Errors)</h4>
+                            <div class="img-wrapper">
+                                <img src="/figures/rent_residuals.png" alt="Rent Residuals" onerror="this.src='/static/placeholder_plot.png'">
+                            </div>
+                            <span class="zoom-hint"><i class="fa-solid fa-magnifying-glass-plus"></i> Click to enlarge</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- HOLOGRAPHIC GLOBE MODAL -->
+    <div id="globe-modal" class="globe-modal">
+        <div class="globe-modal-content glassmorphic">
+            <span class="close-globe-modal" id="close-globe-modal">&times;</span>
+            <div class="globe-modal-grid">
+                <!-- Left Side: Interactive Globe -->
+                <div class="globe-display-container">
+                    <div class="large-globe-wrapper">
+                        <!-- WebGL 3D Globe Canvas Large -->
+                        <div id="globe-3d-canvas-container-large" class="globe-3d-canvas large"></div>
+                        <div class="globe-scanner large"></div>
+                        
+                        <!-- Warning Hotspots layered on top of the WebGL canvas -->
+                        <button class="globe-hotspot active" data-id="1" style="top: 40%; left: 32%;" title="Atlantic Grid 1A"></button>
+                        <button class="globe-hotspot" data-id="2" style="top: 55%; left: 62%;" title="Eurasia Sector 4C"></button>
+                        <button class="globe-hotspot" data-id="3" style="top: 25%; left: 75%;" title="Pacific Grid 7F"></button>
+                        
+                        <div class="globe-target large" id="large-globe-target">
+                            <div class="target-ring"></div>
+                            <div class="target-cross"></div>
+                            <div class="target-dot"></div>
+                        </div>
+                    </div>
+                    <span class="interact-hint"><i class="fa-solid fa-hand-pointer"></i> Drag to rotate, scroll to zoom, click hotspots</span>
+                </div>
+                
+                <!-- Right Side: Telemetry logs -->
+                <div class="globe-telemetry-panel">
+                    <div class="panel-header">
+                        <h3><i class="fa-solid fa-terminal text-accent"></i> ORBITAL THREAT TERMINAL</h3>
+                        <span class="terminal-status">ONLINE</span>
+                    </div>
+                    
+                    <div class="terminal-body">
+                        <div class="telemetry-stat">
+                            <span class="stat-label">Locked Target:</span>
+                            <span class="stat-value text-accent" id="tel-target">Atlantic Grid 1A</span>
+                        </div>
+                        <div class="telemetry-stat">
+                            <span class="stat-label">Coordinates:</span>
+                            <span class="stat-value" id="tel-coords">25.3412° N, 45.1205° W</span>
+                        </div>
+                        <div class="telemetry-stat">
+                            <span class="stat-label">Impact Risk Index:</span>
+                            <span class="stat-value text-success" id="tel-risk">NOMINAL (SAFE)</span>
+                        </div>
+                        <div class="telemetry-stat">
+                            <span class="stat-label">Est. Blast Radius:</span>
+                            <span class="stat-value" id="tel-radius">0.0 km (None)</span>
+                        </div>
+                        
+                        <div class="terminal-log-container">
+                            <div class="log-title">SYSTEM EVENT LOG</div>
+                            <div class="terminal-logs" id="terminal-logs">
+                                <div class="log-line text-muted">[00:00:01] CONSOLE HOST ESTABLISHED...</div>
+                                <div class="log-line text-muted">[00:00:02] ORBITAL LINK ONLINE.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LIGHTBOX MODAL FOR IMAGES -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <span class="close-lightbox">&times;</span>
+        <img class="lightbox-content" id="lightbox-img">
+        <div id="lightbox-caption"></div>
+    </div>
+
+    <!-- Script loading -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
